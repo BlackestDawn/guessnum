@@ -1,4 +1,4 @@
-﻿using GuessTheNumber.Helpers;
+﻿using GuessTheNumber.Gamelogic;
 
 namespace GuessTheNumber;
 
@@ -6,26 +6,6 @@ class Program
 {
     static void Main(string[] args)
     {
-        var rand = new Random();
-        int target = rand.Next(50);
-
-        while (true)
-        {
-            int guess = InputHelpers.AskForNumber();
-
-            if (guess == target)
-            {
-                Console.WriteLine("Congratulations, you guessed it");
-                return;
-            }
-            else if (guess < target)
-            {
-                Console.WriteLine("You guessed lower");
-            }
-            else
-            {
-                Console.WriteLine("You guessed higher");
-            }
-        }
+        GameRun.Run();
     }
 }
