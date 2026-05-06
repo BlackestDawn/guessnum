@@ -1,9 +1,11 @@
-﻿namespace GuessTheNumber;
+﻿using GuessTheNumber.Gamelogic;
+
+namespace GuessTheNumber;
 
 class Program
 {
     static void Main(string[] args)
     {
-        Console.WriteLine("Hello, World!");
+        GameRun.Run();
     }
 }
