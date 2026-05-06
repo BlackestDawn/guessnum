@@ -1,4 +1,6 @@
-﻿namespace GuessTheNumber;
+﻿using GuessTheNumber.Helpers;
+
+namespace GuessTheNumber;
 
 class Program
 {
@@ -9,7 +11,7 @@ class Program
 
         while (true)
         {
-            int guess = AskForNumber();
+            int guess = InputHelpers.AskForNumber();
 
             if (guess == target)
             {
@@ -23,23 +25,6 @@ class Program
             else
             {
                 Console.WriteLine("You guessed higher");
-            }
-        }
-    }
-
-    public static int AskForNumber()
-    {
-        while (true) {
-            Console.Write("Please guess a number: ");
-            string? guess = Console.ReadLine();
-
-            if (int.TryParse(guess, out int value) && value >= 0)
-            {
-                return value;
-            }
-            else
-            {
-                Console.WriteLine("Not a valid number, try again");
             }
         }
     }
